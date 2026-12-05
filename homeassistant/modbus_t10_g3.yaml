@@ -1,0 +1,229 @@
+# FoxESS T-Series G3 (tested: T10-G3) - local Modbus RTU via RS485-to-Ethernet gateway
+# Gateway (e.g. Waveshare RS485 TO ETH (B)) in TCP-Server / transparent mode ("Protocol: None"), 9600 8N1.
+# Paste into configuration.yaml at top level. If you already have a "modbus:" block,
+# add only the entry starting at "- name: foxess_t10" below it.
+# Adjust host/port to your gateway. Modbus slave address of the inverter: 1.
+
+modbus:
+  - name: foxess_t10
+    type: rtuovertcp
+    host: 192.168.1.100
+    port: 4196
+    timeout: 5
+    delay: 1
+    message_wait_milliseconds: 100
+    sensors:
+      # --- PV inputs ---
+      - name: "T10 PV1 Voltage"
+        unique_id: t10_mb_pv1_voltage
+        device_address: 1
+        input_type: input
+        address: 39070
+        data_type: int16
+        scale: 0.1
+        precision: 1
+        unit_of_measurement: V
+        device_class: voltage
+        state_class: measurement
+        scan_interval: 30
+      - name: "T10 PV1 Current"
+        unique_id: t10_mb_pv1_current
+        device_address: 1
+        input_type: input
+        address: 39071
+        data_type: int16
+        scale: 0.01
+        precision: 2
+        unit_of_measurement: A
+        device_class: current
+        state_class: measurement
+        scan_interval: 30
+      - name: "T10 PV2 Voltage"
+        unique_id: t10_mb_pv2_voltage
+        device_address: 1
+        input_type: input
+        address: 39072
+        data_type: int16
+        scale: 0.1
+        precision: 1
+        unit_of_measurement: V
+        device_class: voltage
+        state_class: measurement
+        scan_interval: 30
+      - name: "T10 PV2 Current"
+        unique_id: t10_mb_pv2_current
+        device_address: 1
+        input_type: input
+        address: 39073
+        data_type: int16
+        scale: 0.01
+        precision: 2
+        unit_of_measurement: A
+        device_class: current
+        state_class: measurement
+        scan_interval: 30
+      - name: "T10 PV Power"
+        unique_id: t10_mb_pv_power
+        device_address: 1
+        input_type: input
+        address: 39118
+        data_type: int32
+        unit_of_measurement: W
+        device_class: power
+        state_class: measurement
+        scan_interval: 30
+
+      # --- Grid side ---
+      - name: "T10 Grid Voltage L1"
+        unique_id: t10_mb_grid_voltage_l1
+        device_address: 1
+        input_type: input
+        address: 39123
+        data_type: int16
+        scale: 0.1
+        precision: 1
+        unit_of_measurement: V
+        device_class: voltage
+        state_class: measurement
+        scan_interval: 30
+      - name: "T10 Grid Voltage L2"
+        unique_id: t10_mb_grid_voltage_l2
+        device_address: 1
+        input_type: input
+        address: 39124
+        data_type: int16
+        scale: 0.1
+        precision: 1
+        unit_of_measurement: V
+        device_class: voltage
+        state_class: measurement
+        scan_interval: 30
+      - name: "T10 Grid Voltage L3"
+        unique_id: t10_mb_grid_voltage_l3
+        device_address: 1
+        input_type: input
+        address: 39125
+        data_type: int16
+        scale: 0.1
+        precision: 1
+        unit_of_measurement: V
+        device_class: voltage
+        state_class: measurement
+        scan_interval: 30
+      - name: "T10 Grid Current L1"
+        unique_id: t10_mb_grid_current_l1
+        device_address: 1
+        input_type: input
+        address: 39126
+        data_type: int32
+        scale: 0.001
+        precision: 2
+        unit_of_measurement: A
+        device_class: current
+        state_class: measurement
+        scan_interval: 30
+      - name: "T10 Grid Current L2"
+        unique_id: t10_mb_grid_current_l2
+        device_address: 1
+        input_type: input
+        address: 39128
+        data_type: int32
+        scale: 0.001
+        precision: 2
+        unit_of_measurement: A
+        device_class: current
+        state_class: measurement
+        scan_interval: 30
+      - name: "T10 Grid Current L3"
+        unique_id: t10_mb_grid_current_l3
+        device_address: 1
+        input_type: input
+        address: 39130
+        data_type: int32
+        scale: 0.001
+        precision: 2
+        unit_of_measurement: A
+        device_class: current
+        state_class: measurement
+        scan_interval: 30
+      - name: "T10 Active Power"
+        unique_id: t10_mb_active_power
+        device_address: 1
+        input_type: input
+        address: 39134
+        data_type: int32
+        unit_of_measurement: W
+        device_class: power
+        state_class: measurement
+        scan_interval: 30
+      - name: "T10 Reactive Power"
+        unique_id: t10_mb_reactive_power
+        device_address: 1
+        input_type: input
+        address: 39136
+        data_type: int32
+        unit_of_measurement: var
+        device_class: reactive_power
+        state_class: measurement
+        scan_interval: 30
+      - name: "T10 Power Factor"
+        unique_id: t10_mb_power_factor
+        device_address: 1
+        input_type: input
+        address: 39138
+        data_type: int16
+        scale: 0.001
+        precision: 3
+        device_class: power_factor
+        state_class: measurement
+        scan_interval: 30
+      - name: "T10 Grid Frequency"
+        unique_id: t10_mb_frequency
+        device_address: 1
+        input_type: input
+        address: 39139
+        data_type: int16
+        scale: 0.01
+        precision: 2
+        unit_of_measurement: Hz
+        device_class: frequency
+        state_class: measurement
+        scan_interval: 30
+      - name: "T10 Inverter Temperature"
+        unique_id: t10_mb_temperature
+        device_address: 1
+        input_type: input
+        address: 39141
+        data_type: int16
+        scale: 0.1
+        precision: 1
+        unit_of_measurement: °C
+        device_class: temperature
+        state_class: measurement
+        scan_interval: 30
+
+      # --- Energy ---
+      - name: "T10 Energy Today"
+        unique_id: t10_mb_energy_today
+        device_address: 1
+        input_type: input
+        address: 39152
+        data_type: uint16
+        scale: 0.01
+        precision: 2
+        unit_of_measurement: kWh
+        device_class: energy
+        state_class: total_increasing
+        scan_interval: 30
+      - name: "T10 Energy Total"
+        unique_id: t10_mb_energy_total
+        device_address: 1
+        input_type: input
+        address: 39149
+        data_type: uint32
+        scale: 0.01
+        precision: 2
+        unit_of_measurement: kWh
+        device_class: energy
+        state_class: total_increasing
+        scan_interval: 30
