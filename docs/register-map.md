@@ -7,8 +7,10 @@ and comparing every value with the FoxESS Cloud at the same time.
 - Function codes **03** and **04** both return the same values
 - The inverter does **not** send anything on its own – it only answers requests
   (this is why the older "sniffing" ESPHome projects for the T-series do not work with this firmware)
-- The ranges 30000–30099, 31000–31099, 37600–37699 and 41000–41099 answer with exception 02 (illegal address)
-- 39160–39399 answer with exception 02 as well
+- A full scan of **30000–49999** (blocks of 10, function 03 and 04, with retries) found only two
+  valid areas: **39000–39169** (live data) and **49000–49179** (clock / settings, see below).
+  Everything else answers with exception 02 (illegal address).
+- 39160–39169 answer, but were all 0 during the scan.
 
 | Register | Type | Scale | Unit | Meaning | Example |
 |---|---|---|---|---|---|
@@ -40,6 +42,21 @@ and comparing every value with the FoxESS Cloud at the same time.
 | 39141 | int16 | 0.1 | °C | Inverter temperature | 260 → 26.0 °C |
 | 39149–39150 | uint32 | 0.01 | kWh | Total energy (lifetime) | 3218890 → 32188.9 kWh |
 | 39152 | uint16 | 0.01 | kWh | Energy today | 190 → 1.90 kWh |
+
+## 49000–49179 (clock / settings – read only, do not write!)
+
+| Register | Type | Scale | Meaning | Example |
+|---|---|---|---|---|
+| 49000–49001 | uint32 | 1 s | Inverter clock: **local time** encoded as Unix seconds (no time zone) | 1796555044 → 2026-12-06 11:04:04 |
+| 49007 | uint16 | 0.1 %? | unknown – probably active power limit (100.0 %) | 1000 |
+| 49077 | uint16 | – | unknown (setting?) | 1 |
+| 49079 | uint16 | – | unknown (setting?) | 7 |
+| 49137 | uint16 | – | unknown (setting?) | 7000 |
+
+All other registers in 49000–49179 were 0. The meaning of the unknown values could only be confirmed by
+changing the corresponding setting in the FoxESS app and scanning again.
+
+## Notes
 
 All registers not listed in 39000–39159 returned 0 during the scan (daytime, ~1 kW).
 They may hold values in other operating states (e.g. PV3/PV4 on larger models, alarms).

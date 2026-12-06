@@ -55,7 +55,12 @@ and can fall back to the cloud integration.
 
 ## Register map
 
-See [`docs/register-map.md`](docs/register-map.md).
+See [`docs/register-map.md`](docs/register-map.md). A full scan of 30000–49999 found live data in 39000–39169
+and clock/settings in 49000–49179.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
 
 ## Test tools (Windows)
 
@@ -63,6 +68,8 @@ No Home Assistant needed – just PowerShell, to check your own inverter first:
 
 - [`tools/t10probe.ps1`](tools/t10probe.ps1) – sends a few read requests (slave 1 and 247) and then listens for 3 minutes
 - [`tools/t10scan.ps1`](tools/t10scan.ps1) – reads 39000–39399 and some other ranges and writes a table to your desktop
+- [`tools/t10scan_wide.ps1`](tools/t10scan_wide.ps1) – probes the whole range 30000–49999 (function 03 and 04) with retries,
+  CRC check and a second pass for blocks without answer; lists every block that answers (~10 min)
 
 Set `$HostIP` / `$Port` at the top of each script, then run:
 
